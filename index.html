@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Churn Predictor AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="glass-card">
+        <h2>📊 Churn Predictor</h2>
+        <form action="/predict" method="POST">
+            
+            <div class="input-group">
+                <label>Tenure (Months)</label>
+                <input type="number" name="tenure" placeholder="e.g., 12" required>
+            </div>
+
+            <div class="input-group">
+                <label>Monthly Charges ($)</label>
+                <input type="number" step="0.01" name="monthly_charges" placeholder="e.g., 65.50" required>
+            </div>
+
+            <div class="input-group">
+                <label>Total Charges ($)</label>
+                <input type="number" step="0.01" name="total_charges" placeholder="e.g., 780.00" required>
+            </div>
+
+            <button type="submit">ANALYZE RISK</button>
+        </form>
+
+        {% if prediction_text %}
+            <div class="result">
+                {{ prediction_text }}
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
